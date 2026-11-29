@@ -2,15 +2,15 @@
 
 An end-to-end data science portfolio project analyzing **6.35 million organic mobile money transactions** (PaySim dataset) to uncover drivers of user retention, multi-feature stickiness, and mid-month churn.
 
-> **Presentation Deck:** View the full visual slide presentation in [`Digital_Wallet_Customer_Growth_Portfolio.pdf`](./Digital_Wallet_Customer_Growth_Portfolio.pdf)  
-> **Full Analysis Notebook:** Explore the complete Python code and outputs in [`01_customer_growth_segmentation_churn.ipynb`](./01_customer_growth_segmentation_churn.ipynb)
+> **Presentation Deck:** View the full visual slide presentation in [`DS - Customer Growth E-Wallets.pdf`](./DS%20-%20Customer%20Growth%20E-Wallets.pdf)  
+> **Full Analysis Notebook:** Explore the complete Python code and outputs in [`DS - Customer Growth [22-11-26].ipynb`](./DS%20-%20Customer%20Growth%20%5B22-11-26%5D.ipynb)
 
 ---
 
 ## 1. Business Context & Objectives
 Acquiring digital wallet users is costly; sustainable growth depends on deepening feature adoption and retaining user liquidity inside the ecosystem. Using a 30-day transactional dataset, this project answers three core growth questions:
 1. **Product Stickiness:** How strongly does multi-feature usage (`CASH_IN`, `PAYMENT`, `TRANSFER`, `DEBIT`) impact transaction volume and user lifespan?
-2. **Customer Segmentation:** Which distinct user personas emerge from transactional behavior, and how should product/promo strategies be tailored?
+2. **Customer Segmentation:** Which distinct user personas emerge from transactional behavior, and how should product and promo strategies be tailored?
 3. **Early Churn Prediction:** Can first-half behavioral signals (Days 1–15) predict second-half inactivity (Days 16–30) without data leakage?
 
 ---
@@ -23,14 +23,13 @@ Acquiring digital wallet users is costly; sustainable growth depends on deepenin
 
 ---
 
-## 3. Key Findings & Visual Insights
+## 3. Key Findings & Insights
 
 ### A. Multi-Feature Adoption Drives ~3.9x Higher Spend
 * Users relying on **1 transaction type** (`160,383` accounts) churn within an average lifespan of **2.5 days** (`175.1K` median spend).
 * Migrating from **1 to 2 features** (`202,939` accounts) lifts median spend by **~3.9x** (`678.5K`) and extends active lifespan to **8.7 days**.
 * Power users adopting **3–4 features** sustain **14.0–16.9 days** of activity (`2.63M–4.15M` median spend).
-
-![EDA Growth Insights](./eda_growth_charts.png)
+* **Balance Drain Risk:** `42.8%` of `CASH_OUT` and `42.5%` of `TRANSFER` transactions completely deplete sender balances to zero, driving a sharp drop in activity after **Day 17**.
 
 ### B. Customer Segmentation (`K-Means, K=4`)
 | Segment Persona | Share (Users) | Avg Recency | Med. Freq | Med. Monetary | Avg Features | Core Behavioral Trait |
@@ -40,26 +39,23 @@ Acquiring digital wallet users is costly; sustainable growth depends on deepenin
 | **Cluster 3: Payday-Driven Actives** | **16.6%** (`94.7K`) | **4.2 days** | 3x | 545.4K | 1.81 | Most recent users; `30.1%` activity during payday |
 | **Cluster 0: One-Off / Dormant** | **24.4%** (`139.0K`) | 14.4 days | **1x** | **146.3K** | **1.09** | Single-transaction users churning within `1.9` days |
 
-![Customer Segmentation Profile](./kmeans_segments.png)
-
 ### C. Early Churn Prediction (`Random Forest`)
 * Evaluated on `92,615` holdout users (`31.8%` second-half churn rate), achieving **0.6801 ROC-AUC** and **63% Recall** on churners.
 * **Top Churn Drivers (Days 1–15):** First-Half Monetary Volume (`36.9%`), Balance Drain Ratio (`16.0%`), Frequency (`13.0%`), and Feature Diversity (`11.0%`).
 
-![Random Forest Feature Importance](./rf_churn_importance.png)
-
 ---
 
 ## 4. Actionable Growth Recommendations
-* **Mid-Month Drop-Offs (`30.2%`):** Trigger automated Day 15–18 merchant/bill cashback and reward users with loyalty points for maintaining a minimum balance or enabling auto-savings.
-* **Ecosystem Power Users (`28.7%`):** Reduce basic promo subsidies and cross-sell credit lines (BNPL) or high-yield savings products.
+* **Mid-Month Drop-Offs (`30.2%`):** Trigger automated Day 15–18 merchant or bill cashback and reward users with loyalty points for maintaining a minimum balance or enabling automated savings.
+* **Ecosystem Power Users (`28.7%`):** Reduce basic promo subsidies and cross-sell higher-margin financial products, such as credit lines (BNPL) or high-yield savings accounts.
 * **Payday-Driven Actives (`16.6%`):** Launch payday cross-feature missions (Days 25–5) bundling wallet top-ups with utility bill payments to move users from `1.8` to `3+` features.
-* **One-Off Users (`24.4%`):** Deploy 72-hour second-transaction incentives immediately after the first transaction and cap paid retargeting after Day 20.
+* **One-Off Users (`24.4%`):** Deploy 72-hour second-transaction incentives immediately after the first transaction and cap paid retargeting after Day 20 to preserve marketing ROI.
+* **Next Step:** Run a controlled **A/B test** on Day 15 retention incentives to measure incremental transaction lift before full rollout.
 
 ---
 
 ## 5. How to Reproduce
 1. Download the [PaySim1 Dataset on Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1/data) (`PS_20174392719_1491204439457_log.csv`).
-2. Install dependencies:
+2. Install required libraries:
    ```bash
-   pip install -r requirements.txt
+   pip install pandas numpy scikit-learn matplotlib seaborn
